@@ -13,27 +13,11 @@ El proyecto sigue **Clean Architecture y DDD**: las reglas viven en el dominio (
 
 ```mermaid
 flowchart LR
-  subgraph Infraestructura
-    HTTP["Controladores HTTP + DTO"]
-    REPO["InMemoryAccountDayRepository"]
-    SWAGGER["Swagger /docs"]
-  end
-  subgraph Aplicacion["Aplicación"]
-    UC["Casos de uso: OpenAccountDay, AddMovement, GetAccountDay, CloseAccountDay"]
-    PORT["AccountDayRepository (puerto)"]
-  end
-  subgraph Dominio
-    AGG["AccountDay (agregado)"]
-    MONEY["Money (objeto de valor)"]
-    MOV["Movement (entidad)"]
-  end
-  HTTP --> UC
-  UC --> AGG
-  AGG --> MONEY
-  AGG --> MOV
-  UC --> PORT
-  REPO -. implementa .-> PORT
-  SWAGGER -. documenta .-> HTTP
+  HTTP["Controlador HTTP + DTO"] --> UC["Caso de uso"]
+  UC --> DOMAIN["AccountDay / Money / Movement"]
+  UC --> PORT["AccountDayRepository"]
+  REPO["InMemoryAccountDayRepository"] -.-> PORT
+  SWAGGER["Swagger /docs"] -.-> HTTP
 ```
 
 La infraestructura depende de la aplicación y la aplicación del dominio; el dominio no conoce HTTP ni el repositorio.
