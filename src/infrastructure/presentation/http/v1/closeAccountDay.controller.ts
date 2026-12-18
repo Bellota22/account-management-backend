@@ -1,0 +1,22 @@
+import { CloseAccountDay } from '@application/usecases/index.js';
+import { Body, Controller, Param, Post, Version } from '@nestjs/common';
+import { AccountDayParamsDto, CloseAccountDayRequestDto } from './dto/index.js';
+
+@Controller('account-days')
+export class CloseAccountDayController {
+  constructor(private readonly _closeAccountDay: CloseAccountDay) {}
+
+  @Version('1')
+  @Post(':accountNumber/:date/closings')
+  async close(
+    @Param() params: AccountDayParamsDto,
+    @Body() body: CloseAccountDayRequestDto,
+  ): Promise<void> {
+    await this._closeAccountDay.execute({
+      accountNumber: params.accountNumber,
+      date: params.date,
+      bankBalanceInCents: body.bankBalanceInCents,
+      currency: body.currency,
+    });
+  }
+}

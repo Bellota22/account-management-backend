@@ -67,16 +67,35 @@ export class AccountDay {
    * @throws AccountDayError with DAY_CLOSED or CURRENCY_MISMATCH.
    */
   addMovement(movement: Movement): void {
-    if (this._status === 'CLOSED') {
-      throw new AccountDayError('DAY_CLOSED', [
-        `El día ${this.date} de la cuenta ${this.accountNumber}.`,
-      ]);
-    }
+    this.assertOpen();
     if (movement.amount.currency !== this.openingBalance.currency) {
       throw new AccountDayError('CURRENCY_MISMATCH', [
         `La cuenta está en ${this.openingBalance.currency} y el movimiento en ${movement.amount.currency}.`,
       ]);
     }
     this._movements.push(movement);
+  }
+
+  /** Closes the day only when the bank confirms its calculated balance. */
+  close(bankBalance: Money): void {
+    this.assertOpen();
+    const difference = bankBalance.minus(this.calculatedClosing);
+    if (!difference.isZero()) {
+      const cents = Math.abs(difference.cents);
+      const verb = difference.cents < 0 ? 'falta' : 'sobra';
+      const detail = cents === 1 ? `${verb} 1 centavo` : `${verb}n ${cents} centavos`;
+      throw new AccountDayError('CLOSING_BALANCE_MISMATCH', [
+        `Al banco le ${detail} de ${difference.currency}.`,
+      ]);
+    }
+    this._status = 'CLOSED';
+  }
+
+  private assertOpen(): void {
+    if (this._status === 'CLOSED') {
+      throw new AccountDayError('DAY_CLOSED', [
+        `El día ${this.date} de la cuenta ${this.accountNumber}.`,
+      ]);
+    }
   }
 }
