@@ -11,7 +11,21 @@ El proyecto sigue **Clean Architecture y DDD**: las reglas viven en el dominio (
 
 ## Arquitectura
 
-![Arquitectura del backend](./docs/architecture.svg)
+```mermaid
+flowchart LR
+  HTTP["Controlador HTTP + DTO"] --> UC["Caso de uso"]
+  UC --> DOMAIN["AccountDay / Money / Movement"]
+  UC --> PORT["AccountDayRepository"]
+  REPO["InMemoryAccountDayRepository"] -.-> PORT
+  SWAGGER["Swagger /docs"] -.-> HTTP
+
+  classDef infra fill:#f1f5f9,stroke:#94a3b8,color:#0f172a
+  classDef app fill:#ffffff,stroke:#0f766e,color:#0f172a
+  classDef domain fill:#f0fdfa,stroke:#0f766e,color:#0f172a
+  class HTTP,REPO,SWAGGER infra
+  class UC,PORT app
+  class DOMAIN domain
+```
 
 La infraestructura depende de la aplicación y la aplicación del dominio; el dominio no conoce HTTP ni el repositorio.
 
