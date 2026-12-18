@@ -9,6 +9,35 @@ El proyecto sigue **Clean Architecture y DDD**: las reglas viven en el dominio (
 - **Modelo de dominio:** [docs/domain.md](./docs/domain.md)
 - **Notas de decisiones y supuestos:** [NOTA.md](./NOTA.md)
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+  subgraph Infraestructura
+    HTTP["Controladores HTTP + DTO"]
+    REPO["InMemoryAccountDayRepository"]
+    SWAGGER["Swagger /docs"]
+  end
+  subgraph Aplicacion["Aplicación"]
+    UC["Casos de uso: OpenAccountDay, AddMovement, GetAccountDay, CloseAccountDay"]
+    PORT["AccountDayRepository (puerto)"]
+  end
+  subgraph Dominio
+    AGG["AccountDay (agregado)"]
+    MONEY["Money (objeto de valor)"]
+    MOV["Movement (entidad)"]
+  end
+  HTTP --> UC
+  UC --> AGG
+  AGG --> MONEY
+  AGG --> MOV
+  UC --> PORT
+  REPO -. implementa .-> PORT
+  SWAGGER -. documenta .-> HTTP
+```
+
+La infraestructura depende de la aplicación y la aplicación del dominio; el dominio no conoce HTTP ni el repositorio.
+
 ## Requisitos
 
 - Node.js 20 o superior
