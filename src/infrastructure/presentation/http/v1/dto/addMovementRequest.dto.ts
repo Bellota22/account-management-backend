@@ -12,7 +12,8 @@ export class AddMovementRequestDto {
   kind!: MovementKind;
 
   @ApiProperty({
-    description: 'Importe en centavos enteros; siempre positivo.',
+    description:
+      'Importe en centavos enteros; 100 centavos equivalen a S/ 1,00 en PEN. Ej.: 25000 = S/ 250,00. Siempre positivo.',
     example: 25000,
     minimum: 1,
   })
@@ -20,7 +21,10 @@ export class AddMovementRequestDto {
   @Min(1)
   amountInCents!: number;
 
-  @ApiProperty({ description: 'Moneda del movimiento en formato ISO 4217.', example: 'PEN' })
+  @ApiProperty({
+    description: 'Moneda del movimiento en formato ISO 4217; PEN es el sol peruano.',
+    example: 'PEN',
+  })
   @Matches(/^[A-Z]{3}$/)
   currency!: string;
 

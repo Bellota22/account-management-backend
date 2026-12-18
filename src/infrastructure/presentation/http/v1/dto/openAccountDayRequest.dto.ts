@@ -11,7 +11,8 @@ export class OpenAccountDayRequestDto {
   date!: string;
 
   @ApiProperty({
-    description: 'Saldo inicial en centavos enteros; puede ser negativo.',
+    description:
+      'Saldo inicial en centavos enteros; puede ser negativo. 100 centavos equivalen a S/ 1,00 en PEN.',
     example: 100000,
   })
   @IsInt()

@@ -7,7 +7,8 @@ export function configureSwagger(app: INestApplication): void {
     .setTitle('Account Management API')
     .setDescription(
       'API REST para abrir, consultar y cerrar el día de una cuenta bancaria y registrar sus movimientos. ' +
-        'Todo el dinero se expresa en centavos enteros. Los errores de negocio responden 400 con ' +
+        'Todo el dinero se expresa en centavos enteros: 100 centavos equivalen a 1 unidad de la moneda ' +
+        '(100 centavos = S/ 1,00 en PEN). Los errores de negocio responden 400 con ' +
         '`{ error: { code, message, details } }`; una solicitud mal escrita responde 422.',
     )
     .setVersion('1.0')

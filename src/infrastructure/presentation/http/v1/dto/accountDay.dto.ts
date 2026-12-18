@@ -12,7 +12,8 @@ export class MovementDto {
   kind: MovementKind;
 
   @ApiProperty({
-    description: 'Importe en centavos enteros de la moneda de la cuenta; siempre positivo.',
+    description:
+      'Importe en centavos enteros de la moneda de la cuenta; 100 centavos equivalen a una unidad (S/ 1,00 en PEN). Siempre positivo.',
     example: 25000,
   })
   amountInCents: number;
@@ -41,7 +42,8 @@ export class AccountDayDto {
   currency: string;
 
   @ApiProperty({
-    description: 'Saldo inicial en centavos enteros; puede ser negativo.',
+    description:
+      'Saldo inicial en centavos enteros; puede ser negativo. 100 centavos equivalen a S/ 1,00 en PEN.',
     example: 100000,
   })
   openingBalanceInCents: number;
@@ -50,7 +52,8 @@ export class AccountDayDto {
   movements: MovementDto[];
 
   @ApiProperty({
-    description: 'Saldo inicial más abonos menos cargos, en centavos enteros.',
+    description:
+      'Saldo inicial más abonos menos cargos, en centavos enteros (100 centavos = S/ 1,00 en PEN).',
     example: 125000,
   })
   calculatedClosingInCents: number;
