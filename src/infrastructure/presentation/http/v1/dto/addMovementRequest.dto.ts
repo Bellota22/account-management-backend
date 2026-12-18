@@ -1,18 +1,34 @@
 import { MOVEMENT_KINDS, type MovementKind } from '@domain/entities/index.js';
+import { ApiProperty } from '@nestjs/swagger';
 import { IsIn, IsInt, IsNotEmpty, IsString, Matches, MaxLength, Min } from 'class-validator';
 
 export class AddMovementRequestDto {
+  @ApiProperty({
+    description: 'Tipo de movimiento: CREDIT es un abono y DEBIT un cargo.',
+    enum: MOVEMENT_KINDS,
+    example: 'CREDIT',
+  })
   @IsIn(MOVEMENT_KINDS)
   kind!: MovementKind;
 
-  /** Whole cents, always positive: the kind says whether it comes in or goes out. */
+  @ApiProperty({
+    description: 'Importe en centavos enteros; siempre positivo.',
+    example: 25000,
+    minimum: 1,
+  })
   @IsInt()
   @Min(1)
   amountInCents!: number;
 
+  @ApiProperty({ description: 'Moneda del movimiento en formato ISO 4217.', example: 'PEN' })
   @Matches(/^[A-Z]{3}$/)
   currency!: string;
 
+  @ApiProperty({
+    description: 'Descripción del movimiento.',
+    example: 'Cobranza',
+    maxLength: 200,
+  })
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)

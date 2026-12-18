@@ -1,11 +1,23 @@
 import type { AccountDayItem } from '@application/models/index.js';
 import type { AccountDayStatus } from '@domain/aggregates/index.js';
 import type { MovementKind } from '@domain/entities/index.js';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class MovementDto {
+  @ApiProperty({
+    description: 'CREDIT es un abono y DEBIT un cargo.',
+    enum: ['CREDIT', 'DEBIT'],
+    example: 'CREDIT',
+  })
   kind: MovementKind;
-  /** In whole cents of the currency. */
+
+  @ApiProperty({
+    description: 'Importe en centavos enteros de la moneda de la cuenta; siempre positivo.',
+    example: 25000,
+  })
   amountInCents: number;
+
+  @ApiProperty({ example: 'Cobranza' })
   description: string;
 
   constructor(movement: AccountDayItem['movements'][number]) {
@@ -16,15 +28,31 @@ export class MovementDto {
 }
 
 export class AccountDayDto {
+  @ApiProperty({ example: '104020010' })
   accountNumber: string;
-  /** The day, `YYYY-MM-DD`. */
+
+  @ApiProperty({ description: 'El día en formato YYYY-MM-DD.', example: '2026-11-16' })
   date: string;
+
+  @ApiProperty({ description: 'Estado actual del día.', enum: ['OPEN', 'CLOSED'], example: 'OPEN' })
   status: AccountDayStatus;
+
+  @ApiProperty({ description: 'Código ISO 4217 de la moneda.', example: 'PEN' })
   currency: string;
-  /** In whole cents of the currency. */
+
+  @ApiProperty({
+    description: 'Saldo inicial en centavos enteros; puede ser negativo.',
+    example: 100000,
+  })
   openingBalanceInCents: number;
+
+  @ApiProperty({ type: [MovementDto] })
   movements: MovementDto[];
-  /** The opening plus the credits minus the debits, in whole cents of the currency. */
+
+  @ApiProperty({
+    description: 'Saldo inicial más abonos menos cargos, en centavos enteros.',
+    example: 125000,
+  })
   calculatedClosingInCents: number;
 
   constructor(day: AccountDayItem) {
