@@ -10,13 +10,22 @@ export class InMemoryAccountDayRepository implements AccountDayRepository {
 
   constructor(days: readonly AccountDay[] = []) {
     for (const day of days) {
-      this._days.set(this.keyOf(day.accountNumber, day.date), this.copyOf(day));
+      this.store(day);
     }
   }
 
   find(accountNumber: string, date: string): Promise<AccountDay | undefined> {
     const stored = this._days.get(this.keyOf(accountNumber, date));
     return Promise.resolve(stored === undefined ? undefined : this.copyOf(stored));
+  }
+
+  save(day: AccountDay): Promise<void> {
+    this.store(day);
+    return Promise.resolve();
+  }
+
+  private store(day: AccountDay): void {
+    this._days.set(this.keyOf(day.accountNumber, day.date), this.copyOf(day));
   }
 
   private keyOf(accountNumber: string, date: string): string {
