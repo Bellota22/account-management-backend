@@ -4,7 +4,7 @@ API REST en NestJS y TypeScript para abrir, consultar y cerrar el día de una cu
 
 El proyecto sigue **Clean Architecture y DDD**: las reglas viven en el dominio (`AccountDay`, `Money`, `Movement`), los casos de uso coordinan y la infraestructura traduce HTTP y guarda en memoria.
 
-- **Pantalla:** [account-management-frontend](https://github.com/Bellota22/account-management-frontend)
+- **Pantalla:** <a href="https://github.com/Bellota22/account-management-frontend" target="_blank" rel="noopener noreferrer">account-management-frontend</a>
 - **Reglas del proyecto:** [AGENTS.md](./AGENTS.md)
 - **Modelo de dominio:** [docs/domain.md](./docs/domain.md)
 - **Notas de decisiones y supuestos:** [NOTA.md](./NOTA.md)
